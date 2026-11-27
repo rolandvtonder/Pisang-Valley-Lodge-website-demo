@@ -55,6 +55,17 @@ After launch:
 3. Ask NightsBridge support to confirm that Google free booking links / Hotel Ads
    are active for your property, and to point any "back to website" link at the new site.
 
+## Client demo (GitHub Pages)
+
+Every push to `main` publishes a demo to
+https://rolandvtonder.github.io/Pisang-Valley-Lodge-website-demo/
+(workflow: `.github/workflows/deploy.yml`). The demo is built into that
+sub-folder and marked `noindex`, so Google never lists it in place of the real
+site. A normal `npm run build` is still the www.pvl.co.za version.
+
+One-time setup: in the repo go to **Settings → Pages** and set
+**Source** to **GitHub Actions**.
+
 ## Hosting
 
 Upload the contents of `dist/` to any static host (your current host, Netlify,
