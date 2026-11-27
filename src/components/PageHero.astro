@@ -1,0 +1,54 @@
+---
+import {Image} from 'astro:assets';
+import type {Photo} from '../data/photos';
+import type {Crumb} from './Seo.astro';
+
+/** Hero for inner pages: one photo, a headline with italic lines, breadcrumbs. */
+interface Props {
+  photo: Photo;
+  lines: {t: string; i?: boolean}[];
+  kicker?: string;
+  intro?: string;
+  crumbs?: Crumb[];
+}
+const {photo, lines, kicker, intro, crumbs = []} = Astro.props;
+---
+
+<section data-pullback class="relative h-[86svh] min-h-[560px] overflow-hidden bg-ink">
+  <div data-stage class="absolute inset-0 origin-center will-change-transform">
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[640, 960, 1280, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full scale-[1.03] object-cover"
+    />
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgb(19_26_21/0.7),rgb(19_26_21/0.2)_65%,transparent)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgb(19_26_21/0.65),transparent)]"></div>
+
+    <div class="absolute inset-0 mx-auto flex max-w-[1680px] flex-col justify-end px-5 pb-24 md:px-14 md:pb-28">
+      {
+        crumbs.length > 0 && (
+          <nav aria-label="Breadcrumb" class="mb-6">
+            <ol class="caps flex flex-wrap items-center gap-2 text-white/75">
+              <li><a href="/" class="hover:text-white">Home</a></li>
+              {crumbs.map((c, i) => (
+                <li class="flex items-center gap-2">
+                  <span aria-hidden="true">/</span>
+                  {i === crumbs.length - 1 ? <span aria-current="page" class="text-white">{c.name}</span> : <a href={c.href} class="hover:text-white">{c.name}</a>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      {kicker && <p class="caps text-sage">{kicker}</p>}
+      <h1 class="display mt-3 text-[clamp(48px,7vw,124px)] text-white drop-shadow-[0_4px_30px_rgb(0_0_0/0.35)]">
+        {lines.map((l) => <span class:list={['block', l.i && 'it']}>{l.t} </span>)}
+      </h1>
+      {intro && <p class="mt-6 max-w-[560px] text-[17px] leading-relaxed text-white/90">{intro}</p>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import {faqs, site} from '../data/site';
+import {photos} from '../data/photos';
+
+const crumbs = [{name: 'FAQ', href: '/faq/'}];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
+};
+---
+
+<Base
+  title="FAQ & Policies"
+  description="Answers to common questions about staying at Piesang Valley Lodge, Plettenberg Bay: booking, minimum stay, breakfast, children, Wi-Fi, parking, facilities, cancellations and getting here."
+  image={photos.gardenPath}
+  crumbs={crumbs}
+  jsonLd={[faqLd]}
+>
+  <PageHero photo={photos.gardenPath} kicker="Good to know" lines={[{t: 'Questions &'}, {t: 'answers', i: true}]} crumbs={crumbs} />
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32" aria-label="Frequently asked questions">
+    <div class="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-[1fr_1.6fr]">
+      <div data-reveal>
+        <h2 class="display text-[clamp(40px,4.4vw,76px)]">Before <span class="it block">you arrive</span></h2>
+        <p class="mt-6 max-w-[40ch] text-ink/80">
+          Can’t find your answer? Call or WhatsApp <a class="underline underline-offset-2" href={site.phoneHref}>{site.phone}</a> or email <a class="underline underline-offset-2" href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+      <div class="divide-y divide-ink/15 border-y border-ink/15">
+        {
+          faqs.map((f, i) => (
+            <details class="group py-2" open={i === 0} data-reveal style={`--d:${Math.min(i, 5) * 0.04}s`}>
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="display text-[clamp(24px,2.2vw,32px)]">{f.q}</h3>
+                <span class="text-2xl leading-none text-fynbos transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="max-w-[64ch] pb-6 text-ink/85">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

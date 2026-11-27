@@ -1,0 +1,63 @@
+---
+import {Image} from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import {activities} from '../data/site';
+import {photos} from '../data/photos';
+
+const crumbs = [{name: 'Activities', href: '/activities/'}];
+---
+
+<Base
+  title="Things to Do in Plettenberg Bay"
+  description="Things to do near Piesang Valley Lodge in Plettenberg Bay: whale and dolphin watching, sea kayaking, swimming with seals at Robberg, the game reserve, Elephant Sanctuary, Monkeyland, Birds of Eden, Bloukrans bungy, canopy tours and golf."
+  image={photos.plettBayView}
+  crumbs={crumbs}
+>
+  <PageHero
+    photo={photos.plettBayView}
+    kicker="Garden Route adventures"
+    lines={[{t: 'Things to do'}, {t: 'in Plett', i: true}]}
+    intro="Whales and dolphins in the bay, forests and wildlife sanctuaries inland, and one of the world’s highest bridge bungy jumps down the road. Here is our guide to the best of it."
+    crumbs={crumbs}
+  />
+
+  <nav data-tone="light" class="border-b border-ink/10 bg-paper px-5 py-6 text-ink md:px-14" aria-label="Activity types">
+    <ul class="caps mx-auto flex max-w-[1680px] flex-wrap gap-x-8 gap-y-2">
+      {activities.map((g) => <li><a href={`#${g.id}`} class="hover:text-fynbos">{g.title}</a></li>)}
+    </ul>
+  </nav>
+
+  {
+    activities.map((g, i) => (
+      <section id={g.id} data-tone="light" class:list={['scroll-mt-16 px-5 py-20 text-ink md:px-14 md:py-28', i % 2 ? 'bg-sand' : 'bg-paper']} aria-labelledby={`${g.id}-title`}>
+        <div class="mx-auto grid max-w-[1680px] gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <div>
+            <p class="caps text-fynbos" data-reveal>{String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`${g.id}-title`} class="display mt-3 text-[clamp(44px,5vw,88px)]" data-reveal>{g.title}</h2>
+            <p class="mt-6 max-w-[48ch] text-ink/85" data-reveal>{g.intro}</p>
+            <Image src={photos[g.photo].src} alt={photos[g.photo].alt} widths={[480, 800]} sizes="(min-width:1024px) 40vw, 100vw" class="mt-10 aspect-[4/3] w-full object-cover" data-reveal />
+          </div>
+          <ul class="divide-y divide-ink/15 self-start border-t border-ink/15">
+            {g.items.map((a, j) => (
+              <li class="py-7" data-reveal style={`--d:${j * 0.05}s`}>
+                <h3 class="display text-[clamp(26px,2.4vw,36px)]">{a.name}</h3>
+                <p class="mt-2 text-ink/80">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="bg-ink px-5 py-20 md:px-14" aria-labelledby="ask-us">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="ask-us" class="display text-[clamp(40px,4.4vw,72px)]">Ask us <span class="it">anything</span></h2>
+      <p class="mt-5 max-w-[60ch] text-white/80">
+        We live here and know the area well. Tell us what you enjoy and we will help you plan your days and book your activities. Also see our guides to <a class="underline underline-offset-2 hover:text-sage" href="/plettenberg-bay/beaches/">Plett’s beaches</a>, <a class="underline underline-offset-2 hover:text-sage" href="/plettenberg-bay/robberg-nature-reserve/">Robberg</a> and <a class="underline underline-offset-2 hover:text-sage" href="/plettenberg-bay/scenic-drives/">scenic drives</a>.
+      </p>
+      <a href="/contact/" class="caps mt-8 inline-flex min-h-11 items-center gap-3 border border-white/40 px-7 py-4 transition-colors hover:bg-white hover:text-ink">Contact us</a>
+    </div>
+  </section>
+</Base>

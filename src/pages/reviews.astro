@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reviews from '../components/Reviews.astro';
+import Icon from '../components/Icon.astro';
+import {site} from '../data/site';
+import {photos} from '../data/photos';
+
+const crumbs = [{name: 'Reviews', href: '/reviews/'}];
+---
+
+<Base
+  title="Guest Reviews"
+  description={`Piesang Valley Lodge is rated ${site.rating.value} out of 5 from ${site.rating.count} Google reviews. Read what guests say about our Plettenberg Bay lodge, or share your own stay.`}
+  image={photos.deckValleyView}
+  crumbs={crumbs}
+>
+  <PageHero
+    photo={photos.deckValleyView}
+    kicker="Reviews"
+    lines={[{t: 'In our guests’'}, {t: 'words', i: true}]}
+    intro={`Rated ${site.rating.value} out of 5 across ${site.rating.count} reviews on Google.`}
+    crumbs={crumbs}
+  />
+
+  <Reviews showLink={false} />
+
+  <section class="bg-ink px-5 py-24 md:px-14" aria-labelledby="stayed">
+    <div class="mx-auto grid max-w-[1680px] gap-10 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 id="stayed" class="display text-[clamp(40px,4.4vw,76px)]">Stayed <span class="it">with us?</span></h2>
+        <p class="mt-5 max-w-[54ch] text-white/80">
+          Thank you. Reviews help other travellers find us and help us keep improving. It takes a minute, and we read every one.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href={site.social.googleReviews} target="_blank" rel="noopener" class="caps inline-flex min-h-11 items-center gap-3 bg-sage px-7 py-4 text-ink transition-colors hover:bg-white">
+          Review us on Google <Icon name="arrow" class="size-4" />
+        </a>
+        <a href={site.social.facebook} target="_blank" rel="noopener" class="caps inline-flex min-h-11 items-center gap-3 border border-white/40 px-7 py-4 transition-colors hover:bg-white hover:text-ink">
+          <Icon name="facebook" class="size-4" /> Recommend us on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

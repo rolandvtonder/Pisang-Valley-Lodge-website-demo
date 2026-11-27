@@ -1,0 +1,77 @@
+---
+import {Image} from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import {guide, site, type GuidePage} from '../../data/site';
+import {photos} from '../../data/photos';
+
+export function getStaticPaths() {
+  return guide.map((g) => ({params: {slug: g.slug}, props: {g}}));
+}
+const {g} = Astro.props as {g: GuidePage};
+const crumbs = [
+  {name: 'Plett Guide', href: '/plettenberg-bay/'},
+  {name: g.menuTitle, href: `/plettenberg-bay/${g.slug}/`},
+];
+const others = guide.filter((o) => o.slug !== g.slug);
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.description,
+  image: new URL(photos[g.photo].src.src, Astro.site).href,
+  author: {'@type': 'Organization', name: site.name, url: `${site.url}/`},
+  publisher: {'@id': `${site.url}/#lodge`},
+  mainEntityOfPage: `${site.url}/plettenberg-bay/${g.slug}/`,
+};
+---
+
+<Base title={g.title} description={g.description} image={photos[g.photo]} crumbs={crumbs} jsonLd={[articleLd]}>
+  <PageHero photo={photos[g.photo]} kicker="Plett guide" lines={g.headline} intro={g.intro} crumbs={crumbs} />
+
+  <article data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32">
+    <div class="mx-auto grid max-w-[1680px] gap-16 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        {
+          g.sections.map((s, i) => (
+            <section class:list={['border-t border-ink/15 py-10', i === 0 && 'border-t-0 pt-0']} data-reveal aria-labelledby={`s-${i}`}>
+              <h2 id={`s-${i}`} class="display text-[clamp(32px,3.2vw,52px)]">{s.title}</h2>
+              <div class="prose-lodge mt-4 text-ink/85">{s.body.map((p) => <p>{p}</p>)}</div>
+            </section>
+          ))
+        }
+      </div>
+      <div class="space-y-3 self-start lg:sticky lg:top-28">
+        {
+          g.photos.map((k, i) => (
+            <Image src={photos[k].src} alt={photos[k].alt} widths={[480, 800]} sizes="(min-width:1024px) 40vw, 100vw" class="aspect-[4/3] w-full object-cover" data-reveal style={`--d:${i * 0.06}s`} />
+          ))
+        }
+      </div>
+    </div>
+  </article>
+
+  <section class="bg-ink px-5 py-20 md:px-14" aria-labelledby="more-guides">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="more-guides" class="caps text-sage">More from the Plett guide</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/plettenberg-bay/${o.slug}/`} class="display flex items-center justify-between gap-4 border-b border-white/20 py-5 text-[clamp(28px,2.6vw,40px)] hover:text-sage">
+                {o.title}
+                <Icon name="arrow" class="size-6 shrink-0" />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/activities/" class="display flex items-center justify-between gap-4 border-b border-white/20 py-5 text-[clamp(28px,2.6vw,40px)] hover:text-sage">
+            Activities <Icon name="arrow" class="size-6 shrink-0" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

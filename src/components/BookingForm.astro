@@ -1,0 +1,59 @@
+---
+import {booking} from '../data/site';
+import Icon from './Icon.astro';
+
+/** Dates in, NightsBridge out: opens the live booking engine with the dates filled in. */
+interface Props {
+  id: string;
+  tone?: 'dark' | 'light';
+  compact?: boolean;
+}
+const {id, tone = 'dark', compact = false} = Astro.props;
+const dark = tone === 'dark';
+const field = dark
+  ? 'booking-input border-white/25 bg-white/5 text-white focus:border-sage'
+  : 'border-ink/25 bg-white text-ink focus:border-fynbos';
+const label = dark ? 'text-white/70' : 'text-ink/70';
+---
+
+<form
+  data-booking
+  data-engine={booking.engineUrl}
+  action={booking.engineUrl}
+  method="get"
+  target="_blank"
+  class:list={['grid gap-4', compact ? 'sm:grid-cols-[1fr_1fr_auto]' : 'md:grid-cols-[1fr_1fr_auto]', 'items-end']}
+  novalidate
+>
+  <div>
+    <label for={`${id}-in`} class:list={['caps block', label]}>Check-in</label>
+    <input
+      id={`${id}-in`}
+      name="checkin"
+      type="date"
+      required
+      class:list={['mt-1.5 block h-12 w-full border px-3 text-base outline-none transition-colors', field]}
+    />
+  </div>
+  <div>
+    <label for={`${id}-out`} class:list={['caps block', label]}>Check-out</label>
+    <input
+      id={`${id}-out`}
+      name="checkout"
+      type="date"
+      required
+      aria-describedby={`${id}-err`}
+      class:list={['mt-1.5 block h-12 w-full border px-3 text-base outline-none transition-colors', field]}
+    />
+  </div>
+  <button
+    type="submit"
+    class:list={[
+      'caps flex h-12 cursor-pointer items-center justify-center gap-3 px-7 transition-colors duration-300',
+      dark ? 'bg-sage text-ink hover:bg-white' : 'bg-ink text-white hover:bg-fynbos',
+    ]}
+  >
+    Check availability <Icon name="arrow" class="size-4" />
+  </button>
+  <p id={`${id}-err`} data-booking-error role="alert" class:list={['text-sm empty:hidden md:col-span-3', dark ? 'text-[#ffb4a2]' : 'text-[#a3271b]']}></p>
+</form>

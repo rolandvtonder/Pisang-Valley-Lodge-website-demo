@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Icon from '../components/Icon.astro';
+import {booking, rooms, site} from '../data/site';
+import {photos} from '../data/photos';
+
+const crumbs = [{name: 'Book', href: '/book/'}];
+const reasons = [
+  ['Book with us, not a middleman', 'Your booking comes straight to the lodge, so we know your plans and any special requests from the start.'],
+  ['Live availability', 'See every room’s availability and price for your dates in real time.'],
+  ['Secure payment', 'Bookings and payments are handled securely by NightsBridge, the booking system we use for every reservation.'],
+  ['Talk to the owners', 'Questions before you book? Call or WhatsApp us and speak to the people who run the lodge.'],
+];
+---
+
+<Base
+  title="Book Direct"
+  description="Book Piesang Valley Lodge in Plettenberg Bay directly. Check live availability for our Spacious Twin/King, Twin/King, Family and Double/Twin rooms, from R2,300 per night."
+  image={photos.poolDeckValley}
+  crumbs={crumbs}
+>
+  <PageHero photo={photos.poolDeckValley} kicker="Book direct" lines={[{t: 'Check'}, {t: 'availability', i: true}]} crumbs={crumbs} />
+
+  <section class="bg-moss px-5 py-20 md:px-14 md:py-24" aria-labelledby="book-title">
+    <div class="mx-auto max-w-[1100px]">
+      <h2 id="book-title" class="display text-[clamp(36px,4vw,64px)]">Choose your <span class="it">dates</span></h2>
+      <p class="mt-4 max-w-[60ch] text-white/80">Our secure booking page opens in a new tab with live availability and rates for your dates. Pick your room, add any extra guests and confirm.</p>
+      <div class="mt-10"><BookingForm id="book-page" /></div>
+      <p class="mt-6 text-sm text-white/65">{booking.minNightsNote}</p>
+      <p class="mt-2 text-sm text-white/65">
+        Or open the <a href={booking.engineUrl} target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-sage">full booking calendar</a>.
+      </p>
+    </div>
+  </section>
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14" aria-labelledby="rates-title">
+    <div class="mx-auto grid max-w-[1680px] gap-16 lg:grid-cols-2">
+      <div>
+        <h2 id="rates-title" class="display text-[clamp(40px,4.4vw,76px)]" data-reveal>Room <span class="it">rates</span></h2>
+        <ul class="mt-10 divide-y divide-ink/15 border-y border-ink/15">
+          {
+            rooms.map((r) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-4 py-6" data-reveal>
+                <div>
+                  <a href={`/rooms/${r.slug}/`} class="display text-[clamp(26px,2.4vw,36px)] hover:text-fynbos">{r.name}</a>
+                  <p class="text-ink/70">{r.beds} · sleeps {r.sleeps}</p>
+                </div>
+                <p class="tabular-nums">
+                  {r.fromRate ? (
+                    <>
+                      <span class="caps text-ink/60">From</span> <span class="display text-[32px]">R{r.fromRate.toLocaleString('en-ZA')}</span>
+                    </>
+                  ) : (
+                    <span class="caps text-ink/70">On request</span>
+                  )}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-5 text-sm text-ink/65">Per room per night for two guests. Rates vary by season; your exact rate and its terms are shown before you pay.</p>
+      </div>
+      <div>
+        <h2 class="display text-[clamp(40px,4.4vw,76px)]" data-reveal>Why book <span class="it">direct</span></h2>
+        <ul class="mt-10 space-y-8">
+          {
+            reasons.map(([t, d], i) => (
+              <li class="flex gap-5" data-reveal style={`--d:${i * 0.06}s`}>
+                <Icon name="check" class="mt-1 size-6 shrink-0 text-fynbos" />
+                <div>
+                  <h3 class="display text-[28px]">{t}</h3>
+                  <p class="mt-1 text-ink/80">{d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-10 flex flex-wrap gap-4" data-reveal>
+          <a href={site.phoneHref} class="caps inline-flex min-h-11 items-center gap-3 bg-ink px-7 py-4 text-white hover:bg-fynbos"><Icon name="phone" class="size-4" /> {site.phone}</a>
+          <a href={site.whatsappHref} target="_blank" rel="noopener" class="caps inline-flex min-h-11 items-center gap-3 border border-ink px-7 py-4 hover:bg-ink hover:text-white"><Icon name="chat" class="size-4" /> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

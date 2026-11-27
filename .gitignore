@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+# Raw source photos; the ones the site uses live in src/assets/photos
+media
+# Local editor/tool settings
+.claude

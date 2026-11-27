@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import {photos} from '../data/photos';
+---
+
+<Base title="Page not found" description="This page could not be found. Explore Piesang Valley Lodge in Plettenberg Bay." image={photos.forestTrail} noindex>
+  <PageHero photo={photos.forestTrail} kicker="404" lines={[{t: 'Lost in'}, {t: 'the forest', i: true}]} intro="We could not find that page. It may have moved when we rebuilt our website." />
+  <section data-tone="light" class="bg-paper px-5 py-20 text-ink md:px-14">
+    <ul class="caps mx-auto flex max-w-[1680px] flex-wrap gap-4">
+      <li><a href="/" class="inline-flex min-h-11 items-center bg-ink px-7 py-4 text-white hover:bg-fynbos">Home</a></li>
+      <li><a href="/rooms/" class="inline-flex min-h-11 items-center border border-ink px-7 py-4 hover:bg-ink hover:text-white">Rooms</a></li>
+      <li><a href="/contact/" class="inline-flex min-h-11 items-center border border-ink px-7 py-4 hover:bg-ink hover:text-white">Contact</a></li>
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,91 @@
+---
+import {Image} from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import {guide} from '../../data/site';
+import {photos} from '../../data/photos';
+
+const crumbs = [{name: 'Plett Guide', href: '/plettenberg-bay/'}];
+const seasons = [
+  ['Summer', 'December to February', 'Warm sea, long days and the busy festive season. Book early for December and January.'],
+  ['Autumn', 'March to May', 'Settled weather, quieter beaches and some of the best walking conditions of the year.'],
+  ['Winter', 'June to August', 'Crisp, clear days and the start of whale season. Fires in the lounge, empty trails.'],
+  ['Spring', 'September to November', 'Whales in the bay, fynbos in flower and the garden at its most colourful.'],
+];
+---
+
+<Base
+  title="Plettenberg Bay Travel Guide"
+  description="A local’s guide to Plettenberg Bay on the Garden Route from Piesang Valley Lodge: beaches, Robberg Nature Reserve, scenic drives, history and the best time of year to visit Plett."
+  image={photos.plettDawnSea}
+  crumbs={crumbs}
+>
+  <PageHero
+    photo={photos.plettDawnSea}
+    kicker="A local’s guide"
+    lines={[{t: 'Plettenberg'}, {t: 'Bay', i: true}]}
+    intro="Golden beaches, a bay full of whales and dolphins, the cliffs of Robberg and the forests of the Garden Route. This is our corner of South Africa."
+    crumbs={crumbs}
+  />
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32" aria-labelledby="about-plett">
+    <div class="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-2 lg:gap-24">
+      <h2 id="about-plett" class="display text-[clamp(44px,5vw,92px)]" data-reveal>
+        <span class="block">The beautiful</span> <span class="it block">bay</span>
+      </h2>
+      <div class="prose-lodge text-ink/85" data-reveal>
+        <p>
+          Portuguese sailors named this stretch of coast <em>Bahia Formosa</em>, the beautiful bay, in the sixteenth century. It was renamed Plettenberg Bay in the late 1700s after the Cape governor Joachim van Plettenberg, and today everyone simply calls it Plett.
+        </p>
+        <p>
+          The town sits on the Garden Route between Knysna and the Tsitsikamma, with the Robberg peninsula sheltering the bay to the south and the Keurbooms lagoon to the east. Piesang Valley takes its name from the river that runs down to the sea on the western side of town. The lodge is in the valley, close to the golf course and just 1.4 km from the beach.
+        </p>
+        <h3>Getting here</h3>
+        <p>
+          Plett is on the N2 highway. George Airport is roughly an hour and a quarter’s drive to the west, and Cape Town is a scenic day’s drive away. Once you are here, a car is the easiest way to explore.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink px-5 py-24 md:px-14" aria-labelledby="guides-title">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="guides-title" class="display text-[clamp(40px,4.4vw,76px)]">Our <span class="it">guides</span></h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          guide.map((g, i) => (
+            <a href={`/plettenberg-bay/${g.slug}/`} class="group block" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="overflow-hidden">
+                <Image src={photos[g.photo].src} alt="" widths={[480, 720, 960]} sizes="(min-width:768px) 33vw, 100vw" class="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-[1.05]" />
+              </div>
+              <h3 class="display mt-5 text-[clamp(30px,2.6vw,42px)]">{g.title}</h3>
+              <p class="mt-2 text-white/75">{g.intro}</p>
+              <span class="caps mt-4 inline-flex items-center gap-2 text-sage">Read more <Icon name="arrow" class="size-4" /></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section data-tone="light" class="bg-sand px-5 py-24 text-ink md:px-14" aria-labelledby="when-title">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="when-title" class="display text-[clamp(40px,4.4vw,76px)]" data-reveal>When to <span class="it">visit</span></h2>
+      <p class="mt-5 max-w-[60ch] text-ink/80" data-reveal>Plett has a mild climate all year round, and every season has something special.</p>
+      <dl class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          seasons.map(([s, m, t], i) => (
+            <div class="border-t border-ink/20 pt-6" data-reveal style={`--d:${i * 0.06}s`}>
+              <dt>
+                <span class="display block text-[36px]">{s}</span>
+                <span class="caps text-fynbos">{m}</span>
+              </dt>
+              <dd class="mt-3 text-ink/80">{t}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</Base>

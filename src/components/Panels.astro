@@ -1,0 +1,99 @@
+---
+import {getImage} from 'astro:assets';
+import {photos, type Photo} from '../data/photos';
+
+/**
+ * Three panels, one picture: three tall panels slide in from the right one
+ * after another, each showing its own third of ONE wide photo, so the three
+ * cost a single download and line up seamlessly.
+ */
+interface Panel {
+  title: [string, string];
+  specs: [string, string][];
+  href: string;
+  cta: string;
+  tint: string;
+}
+interface Props {
+  photo?: Photo;
+  panels: Panel[];
+  label: string;
+}
+const {photo = photos.poolDeckValley, panels, label} = Astro.props;
+const img = await getImage({src: photo.src, width: 1600, format: 'webp', quality: 78});
+---
+
+<section data-panels class="panels relative bg-ink" aria-label={label}>
+  <div class="grid h-svh min-h-[640px] grid-cols-3 gap-[3px] overflow-hidden max-md:h-auto max-md:grid-cols-1">
+    {
+      panels.map((b, i) => (
+        <article class="panel relative overflow-hidden max-md:h-[78svh]" style={`--i:${i};background:${b.tint}`}>
+          {/* One slice of the shared photo: the image is three panels wide, shifted per panel. */}
+          <img
+            src={img.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            class="slice absolute top-0 h-full max-w-none object-cover"
+            style={`width:300%;left:${-100 * i}%`}
+          />
+          <div class="absolute inset-0 bg-[linear-gradient(180deg,rgb(19_26_21/0.65),transparent_45%,rgb(19_26_21/0.55))]" />
+          <div class="relative flex h-full flex-col justify-between p-7 md:p-9">
+            <div>
+              <h3 class="display text-[clamp(36px,3.4vw,60px)] text-white">
+                <span class="block">{b.title[0]} </span>{" "}
+                <span class="it block">{b.title[1]}</span>
+              </h3>
+              <dl class="specs mt-6 space-y-3">
+                {b.specs.map(([k, v]) => (
+                  <div>
+                    <dt class="caps text-white/70">{k}</dt>
+                    <dd class="text-[15px] text-white">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <a href={b.href} class="caps inline-flex min-h-11 w-fit items-center gap-3 border border-white/50 px-5 py-3 text-white transition-colors hover:bg-white hover:text-ink">
+              {b.cta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .panel {
+    transform: translateX(calc(100% + 100vw));
+    transition: transform 1100ms var(--ease-wipe);
+    transition-delay: calc(0.12s + var(--i) * 0.16s);
+  }
+  .specs {
+    opacity: 0;
+    transition: opacity 700ms ease 1400ms;
+  }
+  .panels.is-shown .panel {
+    transform: none;
+  }
+  .panels.is-shown .specs {
+    opacity: 1;
+  }
+  /* Without JavaScript everything is simply shown. */
+  :global(html:not(.js)) .panel {
+    transform: none;
+  }
+  :global(html:not(.js)) .specs {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel {
+      transform: none;
+      transition: none;
+    }
+    .specs {
+      opacity: 1;
+    }
+  }
+</style>

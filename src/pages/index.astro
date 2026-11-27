@@ -1,0 +1,147 @@
+---
+import {Image} from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Panels from '../components/Panels.astro';
+import RoomCard from '../components/RoomCard.astro';
+import Icon from '../components/Icon.astro';
+import Reviews from '../components/Reviews.astro';
+import {amenities, guide, rooms, site} from '../data/site';
+import {photos} from '../data/photos';
+
+const stats = [
+  ['15', 'acres of indigenous garden'],
+  ['6', 'log-cabin en-suite rooms'],
+  ['1.4 km', 'to the nearest beach'],
+  [String(site.rating.value), `on Google, ${site.rating.count} reviews`],
+];
+---
+
+<Base
+  title="Piesang Valley Lodge | Guest Lodge Accommodation in Plettenberg Bay"
+  description="Owner-run guest lodge in Piesang Valley, Plettenberg Bay: six log-cabin en-suite rooms with private patios, a pool and 15 acres of garden, 1.4 km from the beach on the Garden Route.."
+  image={photos.poolDeckValley}
+>
+  <Hero />
+
+  <!-- Intro -->
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-36" aria-labelledby="intro-title">
+    <div class="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+      <div>
+        <p class="caps text-fynbos" data-reveal>{site.tagline}</p>
+        <h2 id="intro-title" class="display mt-5 text-[clamp(44px,5.6vw,100px)]" data-reveal>
+          <span class="block">Fifteen acres</span>{" "}
+          <span class="it block pl-[1.4em] max-sm:pl-0">of quiet</span>{" "}
+          <span class="block">minutes from Plett</span>
+        </h2>
+        <div class="prose-lodge mt-10 text-ink/85 lg:ml-[clamp(0px,9vw,160px)]" data-reveal>
+          <p>
+            Piesang Valley Lodge is an owner-run guest lodge set in fifteen acres of lush, indigenous garden in Piesang Valley, Plettenberg Bay, in the heart of South Africa’s Garden Route. We border the Plettenberg Bay Country Club golf course, and we are not surrounded by crowds, other houses or accommodation, just birdsong, big trees and the view down the valley.
+          </p>
+          <p>
+            Our six log-cabin style rooms each have their own private entrance and patio, an en-suite bathroom and a choice of king-size or twin beds with percale cotton linen. Mornings start with a farm-style breakfast on the patio; afternoons end by the pool. The beach is 1.4 km away.
+          </p>
+          <p><a href="/the-lodge/" class="caps no-underline! inline-flex items-center gap-2 text-fynbos hover:text-ink">Discover the lodge <Icon name="arrow" class="size-4" /></a></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 self-start">
+        <Image src={photos.lodgeSunrise.src} alt={photos.lodgeSunrise.alt} widths={[480, 800]} sizes="(min-width:1024px) 22vw, 50vw" class="col-span-2 aspect-[16/10] w-full object-cover" data-reveal />
+        <Image src={photos.knysnaTuraco.src} alt={photos.knysnaTuraco.alt} widths={[400, 640]} sizes="(min-width:1024px) 11vw, 25vw" class="aspect-square w-full object-cover" data-reveal style="--d:0.1s" />
+        <Image src={photos.gardenBlossom.src} alt={photos.gardenBlossom.alt} widths={[400, 640]} sizes="(min-width:1024px) 11vw, 25vw" class="aspect-square w-full object-cover" data-reveal style="--d:0.2s" />
+        <dl class="col-span-2 mt-6 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/15 pt-8">
+          {
+            stats.map(([v, k], i) => (
+              <div data-reveal style={`--d:${i * 0.06}s`}>
+                <dt class="sr-only">{k}</dt>
+                <dd>
+                  <span class="display block text-[clamp(40px,4vw,64px)]">{v}</span>
+                  <span class="caps text-ink/70">{k}</span>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Panels
+    label="Stay, relax and explore"
+    panels={[
+      {title: ['Stay in', 'the Valley'], specs: [['Rooms', 'Six log-cabin en-suites'], ['Beds', 'King-size or twin']], href: '/rooms/', cta: 'See the rooms', tint: '#9c5326'},
+      {title: ['Slow down', 'at the Lodge'], specs: [['Pool', 'Sundeck with valley views'], ['Mornings', 'Farm-style breakfast']], href: '/the-lodge/', cta: 'The lodge', tint: '#5f6d22'},
+      {title: ['Explore', 'the Bay'], specs: [['Beach', '1.4 km away'], ['Robberg', 'A short drive']], href: '/plettenberg-bay/', cta: 'Plett guide', tint: '#1d4a59'},
+    ]}
+  />
+
+  <!-- Rooms -->
+  <section id="rooms" data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32" aria-labelledby="rooms-title">
+    <div class="mx-auto max-w-[1680px]">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <h2 id="rooms-title" class="display text-[clamp(44px,5.6vw,100px)]" data-reveal>
+          <span class="block">Six rooms,</span>{" "}
+          <span class="it block">four ways to stay</span>
+        </h2>
+        <p class="max-w-[420px] text-ink/80" data-reveal>Private entrances and patios, wood furniture, inviting beds and earthy rugs. Every room looks out over the garden and valley.</p>
+      </div>
+      <div class="mt-16 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+        {rooms.map((room, i) => <RoomCard room={room} index={i} />)}
+      </div>
+      <div class="mt-16 flex flex-wrap gap-4" data-reveal>
+        <a href="/rooms/" class="caps inline-flex min-h-11 items-center gap-3 bg-ink px-7 py-4 text-white transition-colors hover:bg-fynbos">Compare all rooms <Icon name="arrow" class="size-4" /></a>
+        <a href="/book/" data-open-booking class="caps inline-flex min-h-11 items-center gap-3 border border-ink px-7 py-4 transition-colors hover:bg-ink hover:text-white">Check availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="bg-moss px-5 py-20 md:px-14" aria-labelledby="amenities-title">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="amenities-title" class="caps text-sage">At the lodge</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+        {
+          amenities.map((a, i) => (
+            <li class="flex items-center gap-4" data-reveal style={`--d:${i * 0.05}s`}>
+              <span class="grid size-12 shrink-0 place-items-center border border-white/20 text-sage">
+                <Icon name={a.icon} class="size-6" />
+              </span>
+              <span class="text-white/90">{a.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Plett guide -->
+  <section class="bg-ink px-5 py-24 md:px-14 md:py-32" aria-labelledby="guide-title">
+    <div class="mx-auto max-w-[1680px]">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <h2 id="guide-title" class="display text-[clamp(44px,5.6vw,100px)]" data-reveal>
+          <span class="block">The best of</span>{" "}
+          <span class="it block">Plettenberg Bay</span>
+        </h2>
+        <p class="max-w-[440px] text-white/80" data-reveal>Beaches, whales, forests and the cliffs of Robberg: the Garden Route starts at our gate. Here is where we send our guests.</p>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          guide.map((g, i) => (
+            <a href={`/plettenberg-bay/${g.slug}/`} class="group relative block overflow-hidden" data-reveal style={`--d:${i * 0.08}s`}>
+              <Image src={photos[g.photo].src} alt="" widths={[480, 720, 960]} sizes="(min-width:768px) 33vw, 100vw" class="aspect-[3/4] w-full object-cover transition-transform duration-[1200ms] ease-silk group-hover:scale-[1.05]" />
+              <div class="absolute inset-0 bg-[linear-gradient(0deg,rgb(19_26_21/0.8),transparent_60%)]" />
+              <div class="absolute inset-x-0 bottom-0 p-7">
+                <h3 class="display text-[clamp(32px,3vw,48px)]">{g.headline.map((l) => <span class:list={['block', l.i && 'it']}>{l.t} </span>)}</h3>
+                <span class="caps mt-3 inline-flex items-center gap-2 text-sage">Read the guide <Icon name="arrow" class="size-4" /></span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <p class="mt-12" data-reveal>
+        <a href="/activities/" class="caps inline-flex min-h-11 items-center gap-3 border border-white/40 px-7 py-4 transition-colors hover:bg-white hover:text-ink">Things to do near the lodge <Icon name="arrow" class="size-4" /></a>
+      </p>
+    </div>
+  </section>
+
+  <Reviews />
+</Base>

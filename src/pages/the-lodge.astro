@@ -1,0 +1,131 @@
+---
+import {Image} from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Panels from '../components/Panels.astro';
+import Icon from '../components/Icon.astro';
+import {amenities} from '../data/site';
+import {photos, type PhotoKey} from '../data/photos';
+
+const crumbs = [{name: 'The Lodge', href: '/the-lodge/'}];
+
+const features: {title: [string, string]; photo: PhotoKey; body: string[]}[] = [
+  {
+    title: ['The pool &', 'sundeck'],
+    photo: 'poolDeckValley',
+    body: [
+      'Our swimming pool sits on a wide timber sundeck at the edge of the garden, with loungers facing straight down the valley. It is the place to be on a summer afternoon after a morning at the beach or on the Robberg trail.',
+    ],
+  },
+  {
+    title: ['Farm-style', 'breakfast'],
+    photo: 'patioLounge',
+    body: [
+      'Breakfast is farm style and served on the covered patio of the main house, looking over the lawn and the hills. Take your time: there is always another cup of coffee.',
+    ],
+  },
+  {
+    title: ['The guest', 'lounge'],
+    photo: 'guestLounge',
+    body: [
+      'On cooler evenings the guest lounge is warm and welcoming, with deep leather sofas, a fireplace, a TV, Wi-Fi and a guest fridge for your drinks. There are braai facilities outside for long summer evenings.',
+    ],
+  },
+  {
+    title: ['Fifteen acres', 'of garden'],
+    photo: 'gardenTree',
+    body: [
+      'The lodge is set in fifteen acres of lush, indigenous vegetation. Stepping-stone paths cross wide lawns between big shade trees, and the garden is alive with birds: look out for the Knysna turaco’s flash of crimson wings, sunbirds in the flowering shrubs and the brown-hooded kingfisher.',
+    ],
+  },
+];
+---
+
+<Base
+  title="The Lodge"
+  description="Discover Piesang Valley Lodge: an owner-run guest lodge on 15 acres of indigenous garden in Plettenberg Bay with a pool and sundeck, guest lounge, farm-style breakfast, braai facilities and abundant birdlife."
+  image={photos.lodgeMainHouse}
+  crumbs={crumbs}
+>
+  <PageHero
+    photo={photos.lodgeMainHouse}
+    kicker="Owner-run since day one"
+    lines={[{t: 'A lodge in'}, {t: 'the valley', i: true}]}
+    intro="Peaceful surrounds in fifteen acres of lush vegetation in Plettenberg Bay, part of the Garden Route: not surrounded by crowds, other houses or accommodation."
+    crumbs={crumbs}
+  />
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32" aria-labelledby="lodge-story">
+    <div class="mx-auto grid max-w-[1680px] gap-14 lg:grid-cols-2 lg:gap-24">
+      <h2 id="lodge-story" class="display text-[clamp(44px,5vw,92px)]" data-reveal>
+        <span class="block">Peace, quiet</span>{" "}
+        <span class="it block">& a whale</span>{" "}
+        <span class="block">of a view</span>
+      </h2>
+      <div class="prose-lodge text-ink/85" data-reveal>
+        <p>
+          Piesang Valley Lodge is tucked into Piesang Valley on the western side of Plettenberg Bay, bordering the Plettenberg Bay Country Club golf course. The town centre, the beaches and Robberg Nature Reserve are all a short drive away, yet the nights here are quiet and dark, with only the wind in the trees.
+        </p>
+        <p>
+          The lodge is owner run, which means you are welcomed personally and looked after properly. Ask us for our favourite beach for the day’s wind, the best time to walk Robberg, or a table at one of Plett’s restaurants: local knowledge is part of the stay.
+        </p>
+        <p>
+          The six log-cabin style rooms are spread across the garden, each with its own private entrance and patio, so you have space and privacy. We recommend at least two nights to settle in and explore the Garden Route from here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    features.map((f, i) => (
+      <section class:list={['px-5 py-20 md:px-14 md:py-28', i % 2 ? 'bg-moss' : 'bg-ink']} aria-labelledby={`f-${i}`}>
+        <div class="mx-auto grid max-w-[1680px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Image
+            src={photos[f.photo].src}
+            alt={photos[f.photo].alt}
+            widths={[640, 960, 1280]}
+            sizes="(min-width:1024px) 50vw, 100vw"
+            class:list={['aspect-[4/3] w-full object-cover', i % 2 && 'lg:order-2']}
+            data-reveal
+          />
+          <div data-reveal style="--d:0.1s">
+            <p class="caps text-sage">{String(i + 1).padStart(2, '0')}</p>
+            <h2 id={`f-${i}`} class="display mt-3 text-[clamp(40px,4.4vw,76px)]">
+              <span class="block">{f.title[0]} </span>{" "}
+              <span class="it block">{f.title[1]}</span>
+            </h2>
+            {f.body.map((p) => <p class="mt-6 max-w-[56ch] text-white/85">{p}</p>)}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <Panels
+    photo={photos.piesangValley}
+    label="Life at the lodge"
+    panels={[
+      {title: ['Birds of', 'the garden'], specs: [['Look for', 'Knysna turaco'], ['And', 'Brown-hooded kingfisher']], href: '/gallery/', cta: 'Gallery', tint: '#5f6d22'},
+      {title: ['Golf next', 'door'], specs: [['Neighbour', 'Plett Country Club'], ['Course', '18 holes, par 72']], href: '/activities/#golf', cta: 'Golf nearby', tint: '#9c5326'},
+      {title: ['Beach in', 'minutes'], specs: [['Nearest beach', '1.4 km'], ['Robberg', 'A short drive']], href: '/plettenberg-bay/beaches/', cta: 'Beaches', tint: '#1d4a59'},
+    ]}
+  />
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14" aria-labelledby="facilities">
+    <div class="mx-auto max-w-[1680px]">
+      <h2 id="facilities" class="display text-[clamp(40px,4.4vw,72px)]" data-reveal>Facilities</h2>
+      <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+        {
+          amenities.map((a, i) => (
+            <li class="flex items-center gap-4" data-reveal style={`--d:${i * 0.05}s`}>
+              <span class="grid size-12 shrink-0 place-items-center border border-ink/20 text-fynbos">
+                <Icon name={a.icon} class="size-6" />
+              </span>
+              {a.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

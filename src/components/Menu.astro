@@ -1,0 +1,124 @@
+---
+import {nav, site} from '../data/site';
+
+/**
+ * The menu: three slabs wipe in from the right one after another
+ * (ink, sage mist, paper); the paper one stays and holds the items.
+ * Hovering an item ripples it like heat haze over the valley.
+ */
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<div id="site-menu" class="menu fixed inset-0 z-50" aria-hidden="true" inert>
+  <svg class="absolute size-0" aria-hidden="true">
+    <filter id="ripple" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="2" seed="2" result="n"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <!-- Click-away -->
+  <button type="button" aria-label="Close menu" tabindex="-1" data-menu-close class="slab-scrim absolute inset-0 cursor-default"></button>
+
+  <div class="slab bg-ink" style="--k:0"></div>
+  <div class="slab bg-sage" style="--k:1"></div>
+  <nav class="slab flex flex-col justify-between overflow-y-auto bg-paper px-8 pt-24 pb-28 text-ink" style="--k:2" aria-label="Main menu">
+    <ul>
+      {
+        nav.map((item, i) => (
+          <li class="menu-item" style={`--i:${i}`}>
+            <a
+              href={item.href}
+              data-menu-link
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="display relative inline-block py-1 text-[clamp(28px,2.7vw,42px)] transition-opacity duration-300 aria-[current=page]:italic"
+            >
+              {item.label}
+              <sup class="caps absolute top-1 -right-7 text-[10px] tracking-normal text-ink/50">{String(i + 1).padStart(2, '0')}</sup>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="menu-foot mt-10 space-y-4">
+      <div>
+        <p class="caps text-ink/60">Call or WhatsApp</p>
+        <a href={site.phoneHref} class="text-lg hover:text-timber">{site.phone}</a>
+      </div>
+      <div>
+        <p class="caps text-ink/60">Email</p>
+        <a href={`mailto:${site.email}`} class="text-lg hover:text-timber">{site.email}</a>
+      </div>
+      <div class="flex gap-5">
+        <a href={site.social.facebook} class="caps text-ink/80 hover:text-timber" rel="noopener" target="_blank">Facebook</a>
+        <a href={site.whatsappHref} class="caps text-ink/80 hover:text-timber" rel="noopener" target="_blank">WhatsApp</a>
+        <a href={site.social.googleReviews} class="caps text-ink/80 hover:text-timber" rel="noopener" target="_blank">Google</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .slab {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: min(34vw, 460px);
+    transform: translateX(104%);
+    transition: transform 800ms var(--ease-wipe);
+    /* Close: the reverse order, faster. */
+    transition-delay: calc((2 - var(--k)) * 0.06s);
+  }
+  @media (max-width: 767px) {
+    .slab {
+      width: 100%;
+    }
+  }
+  .slab-scrim {
+    background: rgb(19 26 21 / 0);
+    transition: background 600ms ease;
+  }
+  :global(.menu-open) .slab-scrim {
+    background: rgb(19 26 21 / 0.35);
+  }
+  /* Open: ink → sage → paper, staggered. */
+  :global(.menu-open) .slab {
+    transform: translateX(0);
+    transition-delay: calc(var(--k) * 0.09s);
+  }
+  .menu:not([inert]) {
+    pointer-events: auto;
+  }
+  .menu[inert] {
+    pointer-events: none;
+  }
+  .menu-item {
+    opacity: 0;
+    transform: translateY(1rem);
+    transition:
+      opacity 700ms var(--ease-silk),
+      transform 700ms var(--ease-silk);
+  }
+  :global(.menu-open) .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.42s + var(--i) * 0.05s);
+  }
+  .menu-foot {
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+  :global(.menu-open) .menu-foot {
+    opacity: 1;
+    transition-delay: 0.7s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slab,
+    .menu-item,
+    .menu-foot {
+      transition-duration: 1ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>

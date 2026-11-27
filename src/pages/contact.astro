@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import {site} from '../data/site';
+import {photos} from '../data/photos';
+
+const crumbs = [{name: 'Contact', href: '/contact/'}];
+const contactLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Contact ${site.name}`,
+  about: {'@id': `${site.url}/#lodge`},
+};
+const input = 'mt-1.5 block w-full border border-ink/25 bg-white px-3 py-3 text-base text-ink outline-none focus:border-fynbos';
+---
+
+<Base
+  title="Contact & Directions"
+  description="Contact Piesang Valley Lodge, Piesang Valley Road, Plettenberg Bay 6600. Call or WhatsApp +27 72 519 0244, email info@pvl.co.za, or send an enquiry. Directions and map."
+  image={photos.lodgeCabinsLawn}
+  crumbs={crumbs}
+  jsonLd={[contactLd]}
+>
+  <PageHero photo={photos.lodgeCabinsLawn} kicker="Get in touch" lines={[{t: 'Come and'}, {t: 'say hello', i: true}]} crumbs={crumbs} />
+
+  <section data-tone="light" class="bg-paper px-5 py-24 text-ink md:px-14 md:py-32" aria-labelledby="contact-details">
+    <div class="mx-auto grid max-w-[1680px] gap-16 lg:grid-cols-[1fr_1.2fr]">
+      <div data-reveal>
+        <h2 id="contact-details" class="display text-[clamp(40px,4.4vw,76px)]">Contact <span class="it">details</span></h2>
+        <ul class="mt-10 space-y-7">
+          <li class="flex gap-5">
+            <Icon name="phone" class="mt-1 size-6 shrink-0 text-fynbos" />
+            <div>
+              <p class="caps text-ink/60">Call or WhatsApp</p>
+              <a href={site.phoneHref} class="text-xl hover:text-fynbos">{site.phone}</a>
+              <p class="text-ink/70">Landline <a href={site.landlineHref} class="hover:text-fynbos">{site.landline}</a></p>
+            </div>
+          </li>
+          <li class="flex gap-5">
+            <Icon name="mail" class="mt-1 size-6 shrink-0 text-fynbos" />
+            <div>
+              <p class="caps text-ink/60">Email</p>
+              <a href={`mailto:${site.email}`} class="text-xl hover:text-fynbos">{site.email}</a>
+            </div>
+          </li>
+          <li class="flex gap-5">
+            <Icon name="pin" class="mt-1 size-6 shrink-0 text-fynbos" />
+            <div>
+              <p class="caps text-ink/60">Address</p>
+              <address class="text-xl not-italic">
+                {site.address.street}<br />{site.address.locality}, {site.address.postalCode}<br />{site.address.region}, {site.address.countryName}
+              </address>
+              <p class="text-ink/70">Postal: {site.address.postBox}, {site.address.locality}, {site.address.postalCode}</p>
+              <a href={site.mapsUrl} target="_blank" rel="noopener" class="caps mt-3 inline-flex items-center gap-2 text-fynbos hover:text-ink">Get directions <Icon name="arrow" class="size-4" /></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div data-reveal style="--d:0.1s">
+        <h2 class="display text-[clamp(40px,4.4vw,76px)]">Send an <span class="it">enquiry</span></h2>
+        <p class="mt-4 max-w-[54ch] text-ink/80">Tell us your dates and what you have in mind. Your message opens in WhatsApp or your email app, ready to send.</p>
+        <form data-enquiry class="mt-8 grid gap-5 sm:grid-cols-2" novalidate>
+          <div>
+            <label for="enq-name" class="caps text-ink/70">Name <span aria-hidden="true">*</span></label>
+            <input id="enq-name" name="name" required autocomplete="name" class={input} />
+          </div>
+          <div>
+            <label for="enq-email" class="caps text-ink/70">Email</label>
+            <input id="enq-email" name="email" type="email" autocomplete="email" class={input} />
+          </div>
+          <div>
+            <label for="enq-in" class="caps text-ink/70">Arrival</label>
+            <input id="enq-in" name="arrival" type="date" class={input} />
+          </div>
+          <div>
+            <label for="enq-out" class="caps text-ink/70">Departure</label>
+            <input id="enq-out" name="departure" type="date" class={input} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="enq-guests" class="caps text-ink/70">Guests</label>
+            <input id="enq-guests" name="guests" inputmode="text" placeholder="e.g. 2 adults, 1 child (8)" class={input} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="enq-msg" class="caps text-ink/70">Message <span aria-hidden="true">*</span></label>
+            <textarea id="enq-msg" name="message" required rows="5" aria-describedby="enq-err" class={input}></textarea>
+          </div>
+          <p id="enq-err" role="alert" class="text-sm text-[#a3271b] empty:hidden sm:col-span-2"></p>
+          <div class="flex flex-wrap gap-3 sm:col-span-2">
+            <button type="submit" value="whatsapp" class="caps inline-flex min-h-12 cursor-pointer items-center gap-3 bg-ink px-7 py-4 text-white transition-colors hover:bg-fynbos">
+              <Icon name="chat" class="size-4" /> Send via WhatsApp
+            </button>
+            <button type="submit" value="email" class="caps inline-flex min-h-12 cursor-pointer items-center gap-3 border border-ink px-7 py-4 transition-colors hover:bg-ink hover:text-white">
+              <Icon name="mail" class="size-4" /> Send via email
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink" aria-label="Map">
+    <iframe
+      title="Map showing Piesang Valley Lodge in Plettenberg Bay"
+      src={site.mapsEmbed}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="block h-[60svh] min-h-[380px] w-full border-0 grayscale-[0.3]"></iframe>
+  </section>
+
+  <script define:vars={{phone: site.whatsappHref, email: site.email}}>
+    const form = document.querySelector('form[data-enquiry]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const err = form.querySelector('[role="alert"]');
+      const name = String(d.get('name') || '').trim();
+      const msg = String(d.get('message') || '').trim();
+      err.textContent = '';
+      if (!name || !msg) {
+        err.textContent = !name ? 'Please add your name.' : 'Please add a short message.';
+        form.querySelector(!name ? '#enq-name' : '#enq-msg').focus();
+        return;
+      }
+      const lines = [
+        `Hi Piesang Valley Lodge, my name is ${name}.`,
+        d.get('arrival') ? `Arrival: ${d.get('arrival')}` : '',
+        d.get('departure') ? `Departure: ${d.get('departure')}` : '',
+        d.get('guests') ? `Guests: ${d.get('guests')}` : '',
+        '',
+        msg,
+        d.get('email') ? `\nEmail: ${d.get('email')}` : '',
+      ].filter((l, i) => l !== '' || i === 4);
+      const text = lines.join('\n');
+      const via = e.submitter && e.submitter.value;
+      if (via === 'email') {
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Enquiry from ' + name)}&body=${encodeURIComponent(text)}`;
+      } else {
+        window.open(`${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      }
+    });
+  </script>
+</Base>
